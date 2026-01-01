@@ -30,9 +30,7 @@ def create_short_url(
 ):
     """
     Create a ShortURL with collision handling.
-
     Relies on DB unique constraint and retries on IntegrityError
-    (no pre-check exists query).
     """
     if alias:
         return ShortURL.objects.create(
