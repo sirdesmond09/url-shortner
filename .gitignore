@@ -5,8 +5,6 @@ media/
 staticfiles/
 static/
 
-# Django database migrations (optional - some teams prefer to track these)
-*/migrations/0*.py
 
 # Django secret key and sensitive settings
 .env.local
@@ -55,10 +53,3 @@ Thumbs.db
 log/
 logs/
 images/
-inventory/data/media/
-inventory/media/
-static/images/
-village_key
-village_key.pub
-migrations/
-load_test_users.json
