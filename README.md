@@ -102,6 +102,18 @@ To access the admin panel, create a superuser:
 docker-compose exec app python manage.py createsuperuser
 ```
 
+## Architecture Overview
+
+At a high level, the system is optimized around **fast reads for redirects** and clean separation of concerns.
+
+![Architecture Diagram](diagram.png)
+
+Code structure (why it's split this way):
+- **`core`**: owns the data layer (models like `User`, `ShortURL`, `ClickEvent`) so other apps depend on one place for domain objects.
+- **`accounts`**: authentication + user endpoints only (single user type, JWT), no throttles/permissions noise.
+- **`shortener`**: URL CRUD + redirect flow + analytics recording (keeps high-read redirect logic isolated).
+- **`utils`**: shared building blocks (pagination, exceptions/renderer, short-code generation, IP/UA/country helpers).
+
 ## API Endpoints
 
 ### Authentication
@@ -165,3 +177,14 @@ chmod +x test.sh
 2. **Bulk Operations**: Support bulk URL creation/deletion
 3. **QR Code Generation**: Auto-generate QR codes for short URLs
 4. **Custom Domains**: Allow users to use their own domains
+
+## Time Spent
+
+Approximately around **6 hours** was spent on this project, including:
+- Initial codebase setup
+- Implementation of accounts, URL shortening and redirection logic
+- Click tracking with geographic data
+- JWT authentication and user management
+- Testing and documentation
+- Docker setup and configuration
+- Documentation

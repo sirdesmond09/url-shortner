@@ -7,10 +7,6 @@ static/
 
 
 # Django secret key and sensitive settings
-.env.local
-.env.production
-.env.staging
-.env
 
 # Django session files
 django_session/
@@ -32,7 +28,6 @@ ehthumbs.db
 Thumbs.db
 
 # IDE files
-.vscode/
 .idea/
 *.swp
 *.swo
@@ -53,3 +48,5 @@ Thumbs.db
 log/
 logs/
 images/
+node_modules
+.env
