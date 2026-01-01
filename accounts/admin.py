@@ -1,5 +1,4 @@
 from django.contrib import admin
-from django.utils.html import format_html
 
 from core.models import User
 
@@ -7,12 +6,12 @@ from core.models import User
 @admin.register(User)
 class UserAdmin(admin.ModelAdmin):
     list_display = (
-        "display_picture",
         "email",
         "first_name",
         "last_name",
         "is_staff",
         "is_active",
+        "date_joined",
     )
     search_fields = ("email", "first_name", "last_name")
     list_filter = ("is_staff", "is_active", "date_joined")
@@ -66,12 +65,3 @@ class UserAdmin(admin.ModelAdmin):
     def deactivate_users(self, request, queryset):
         queryset.update(is_active=False)
         self.message_user(request, "Selected users have been deactivated.")
-
-    def display_picture(self, obj):
-        if not obj.avatar:
-            return None
-        return format_html(
-            '<img src="{}" width="50" height="50"/>'.format(obj.avatar.url)
-        )
-
-    display_picture.short_description = "Profile Picture"
