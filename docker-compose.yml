@@ -1,0 +1,65 @@
+x-secrets: &secrets
+  - SECRET_KEY=${SECRET_KEY}
+  - ALLOWED_HOSTS=${ALLOWED_HOSTS}
+  - DEBUG=${DEBUG}
+  - DB_HOST=${DB_HOST}
+  - DB_NAME=${DB_NAME}
+  - DB_USER=${DB_USER}
+  - DB_PASSWORD=${DB_PASSWORD}
+  - DJANGO_SETTINGS_MODULE=${DJANGO_SETTINGS_MODULE}
+  - REDIS_URL=${REDIS_URL}
+  - FRONTEND_URL=${FRONTEND_URL}
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: "./Dockerfile"
+    container_name: Url-Shortner-App
+    command: >
+      sh -c "
+              python manage.py makemigrations --noinput &&
+              python manage.py migrate --noinput &&
+              gunicorn config.wsgi:application -b 0.0.0.0:8000
+            "
+    volumes:
+      - .:/app
+    ports:
+      - "8000:8000"
+    environment: *secrets
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  db:
+    image: postgres:alpine3.19
+    container_name: Url-Shortner-DB
+    volumes:
+      - url-shortner-db-data:/var/lib/postgresql/data
+    environment:
+      - POSTGRES_DB=${DB_NAME}
+      - POSTGRES_USER=${DB_USER}
+      - POSTGRES_PASSWORD=${DB_PASSWORD}
+    command: ["postgres", "-c", "max_connections=300"]
+    ports:
+      - 5440:5432
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d ${DB_NAME}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:alpine3.17
+    container_name: Url-Shortner-RD
+    command: ["redis-server", "--replicaof", "no", "one", "--appendonly", "yes"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  url-shortner-db-data:

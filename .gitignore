@@ -1,0 +1,64 @@
+# Django media files
+media/
+
+# Django static files (when collected)
+staticfiles/
+static/
+
+# Django database migrations (optional - some teams prefer to track these)
+*/migrations/0*.py
+
+# Django secret key and sensitive settings
+.env.local
+.env.production
+.env.staging
+.env
+
+# Django session files
+django_session/
+
+# Django cache
+.django_cache/
+
+# Local database backups
+*.sql
+*.dump
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+*.orig
+
+# Compiled files
+*.pyc
+*.pyo
+*.pyd
+
+#other files
+log/
+logs/
+images/
+inventory/data/media/
+inventory/media/
+static/images/
+village_key
+village_key.pub
+migrations/
+load_test_users.json
